@@ -21,12 +21,14 @@ public class RazorpaymentGatway implements PaymentGatway {
 	
 	// Razorpay Payment Order Created  
     @Override
+    // create order method to call in paymentserviceimpl
 	public GatwayOrderResponse createOrder(String OrderId, BigDecimal amount, String currency) {
 		try {
 			JSONObject options = new JSONObject();
 			options.put("amount", amount.multiply(BigDecimal.valueOf(100)).intValue());
 			options.put("currency", currency != null ? currency : "INR");
 			options.put("receipt", OrderId);
+			options.put("payment_capture", 1);
 			Order razorpayOrder = razorpayClient.orders.create(options);
 			GatwayOrderResponse response = new GatwayOrderResponse();
 			response.setOrderId(razorpayOrder.get("id").toString());
